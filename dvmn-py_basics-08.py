@@ -31,11 +31,11 @@ def main():
     load_dotenv()
     apikey = os.getenv('APIKEY')
     coffeshops = []
-    myPlace = input('Где вы находитесь?')
-    myPlaceCoords = fetch_coordinates(apikey, myPlace)
-    m = folium.Map(location= (myPlaceCoords[1],myPlaceCoords[0]))
+    my_place = input('Где вы находитесь?')
+    my_place_coords = fetch_coordinates(apikey, my_place)
+    m = folium.Map(location=(my_place_coords[1], my_place_coords[0]))
     
-    with open("coffee.json", "r",encoding="CP1251") as my_file:
+    with open("coffee.json", "r", encoding="CP1251") as my_file:
         file_contents_json = my_file.read()
         
     file_contents =  json.loads(file_contents_json)
@@ -43,7 +43,7 @@ def main():
     for coffeshop  in file_contents:
         coffeshop_details = {}
         coffeshop_details['title'] = coffeshop["Name"]
-        coffeshop_details['distance'] = distance.distance((myPlaceCoords[1],myPlaceCoords[0]),(coffeshop["geoData"]["coordinates"][1],coffeshop["geoData"]["coordinates"][0])).km
+        coffeshop_details['distance'] = distance.distance((my_place_coords[1] ,my_place_coords[0]), (coffeshop["geoData"]["coordinates"][1], coffeshop["geoData"]["coordinates"][0])).km
         coffeshop_details['latitude'] = coffeshop["geoData"]["coordinates"][1]
         coffeshop_details['longitude'] = coffeshop["geoData"]["coordinates"][0]
         coffeshops.append(coffeshop_details)
@@ -52,7 +52,7 @@ def main():
     
     for coffeshop_details in nearest_coffeshops:
         folium.Marker(
-            location = [coffeshop_details['latitude'],coffeshop_details['longitude']],
+            location = [coffeshop_details['latitude'], coffeshop_details['longitude']],
             popup = coffeshop_details['title']
         ).add_to(m)
         
