@@ -43,7 +43,7 @@ def main():
     for coffeshop  in file_contents:
         coffeshop_details = {}
         coffeshop_details['title'] = coffeshop["Name"]
-        coffeshop_details['distance'] = distance.distance((my_place_coords[1] ,my_place_coords[0]), (coffeshop["geoData"]["coordinates"][1], coffeshop["geoData"]["coordinates"][0])).km
+        coffeshop_details['distance'] = distance.distance((my_place_coords[1], my_place_coords[0]), (coffeshop["geoData"]["coordinates"][1], coffeshop["geoData"]["coordinates"][0])).km
         coffeshop_details['latitude'] = coffeshop["geoData"]["coordinates"][1]
         coffeshop_details['longitude'] = coffeshop["geoData"]["coordinates"][0]
         coffeshops.append(coffeshop_details)
